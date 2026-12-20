@@ -1,0 +1,14 @@
+torch>=2.2
+transformers>=4.45
+peft>=0.12
+accelerate>=0.33
+bitsandbytes>=0.43; platform_system == "Linux"
+datasets>=2.20
+scikit-learn>=1.4
+scipy>=1.11
+numpy>=1.26
+pandas>=2.1
+matplotlib>=3.8
+tabulate>=0.9
+streamlit>=1.36
+pytest>=8.0
