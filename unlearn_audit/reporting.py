@@ -194,7 +194,8 @@ def make_report(cfg) -> dict:
           "- ROUGE-L recall ≥ τ is a proxy for 'knowing' a fact; a retain-only control is needed because attacks can succeed by copying context or from surface cues.",
           "", "## References", REFERENCES]
     path = os.path.join(out, "report.md")
-    open(path, "w").write("\n".join(L))
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("\n".join(L))
     save_json({"model_metrics": mt.to_dict("records"), "attack_results": at.to_dict("records"), "run_meta": meta,
                "failures": fails, "figures": figs}, os.path.join(out, "summary.json"))
     return {"report": path, "figures": figs, "model_table": mt, "attack_table": at}
