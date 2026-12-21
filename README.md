@@ -22,6 +22,20 @@ The experiments use `meta-llama/Llama-3.2-1B-Instruct` and are supported by a St
 - **Interactive Dashboard:** Provides a Streamlit interface for running the pipeline, evaluating models, exploring attack results and viewing reports.
 - **Automated Reporting:** Generates evaluation summaries, result files and visualizations.
 
+## Dataset
+
+This project uses the [TOFU benchmark](https://huggingface.co/datasets/locuslab/TOFU),
+accessed directly from Hugging Face using the `datasets` library.
+
+The experiments use:
+- **Forget10 (400 samples):** Target data for unlearning.
+- **Retain90 (3,600 samples):** Data used to evaluate knowledge retention.
+- **Forget10 Perturbed:** Supports forget-side evaluation and probing.
+- **Retain Perturbed:** Supports retain-side evaluation and probing.
+
+Dataset splits are downloaded automatically during pipeline execution
+and cached locally. They are not stored in this repository.
+
 ## Methodology
 
 The framework follows a multi-stage experimental pipeline.
